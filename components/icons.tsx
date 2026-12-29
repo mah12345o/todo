@@ -31,6 +31,7 @@ export const DownIcon = (p: IconProps) => <Icon {...p}><path d="M6 9l6 6 6-6" />
 export const DoneIcon = (p: IconProps) => (
   <Icon {...p}><circle cx="12" cy="12" r="9" /><path d="M8 12.5l3 3 5-6" /></Icon>
 );
+export const ResizeIcon = (p: IconProps) => <Icon {...p}><path d="M21 5L5 21M21 14l-7 7" /></Icon>;
 export const TickIcon = ({ className }: IconProps) => (
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
     <path d="M4 13l5 5L20 6" />

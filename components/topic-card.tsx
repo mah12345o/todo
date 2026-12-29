@@ -22,7 +22,7 @@ export function TopicCard({ topic }: { topic: Topic }) {
         event.dataTransfer.setData("text/plain", topic.id);
         event.dataTransfer.effectAllowed = "move";
       }}
-      className="flex cursor-grab flex-col gap-1.5 border border-[#333] bg-card px-4 pt-3.5 pb-2"
+      className="flex cursor-grab flex-col gap-1.5 border border-card-line bg-card px-4 pt-3.5 pb-2"
     >
       <h3 className="text-[17px] leading-snug font-medium break-words">{topic.text}</h3>
       <p className="text-[15px] text-soft">{nearDate(topic.learnedOn ?? topic.day)}</p>

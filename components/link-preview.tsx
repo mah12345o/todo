@@ -3,6 +3,9 @@
 import { useEffect, useState } from "react";
 import type { Preview } from "@/lib/types";
 
+/** On a resized card the picture takes the height that is left */
+const picture = "aspect-[1.91] w-full border-b border-card-line group-data-sized:aspect-auto group-data-sized:min-h-0 group-data-sized:grow group-data-sized:basis-0";
+
 /** Shows the page behind a link: picture, title and website. Until that is loaded, or if there is none, a plain link. */
 export function LinkPreview({ link }: { link: string }) {
   const [preview, setPreview] = useState<Preview | null>(null);
@@ -23,9 +26,11 @@ export function LinkPreview({ link }: { link: string }) {
   }
 
   return (
-    <a href={link} target="_blank" rel="noopener noreferrer" className="block border border-[#333] bg-panel hover:border-[#6e6e6e]">
-      {preview.image && !imageFailed && (
-        <img src={preview.image} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setImageFailed(true)} className="aspect-[1.91] w-full border-b border-[#333] object-cover" />
+    <a href={link} target="_blank" rel="noopener noreferrer" className="block border border-card-line bg-black/30 group-data-sized:flex group-data-sized:grow group-data-sized:flex-col hover:border-[#6e6e6e]">
+      {preview.image && !imageFailed ? (
+        <img src={preview.image} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setImageFailed(true)} className={`object-cover ${picture}`} />
+      ) : (
+        <span className={`block bg-white/5 ${picture}`} />
       )}
       <span className="flex flex-col gap-0.5 px-2 py-1.5">
         <span className="line-clamp-2 text-[13px] leading-snug font-semibold break-words">{preview.title}</span>

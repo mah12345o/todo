@@ -6,8 +6,8 @@ import { DayPicker } from "@/components/day-picker";
 import { ArrowIcon, DoneIcon } from "@/components/icons";
 import { Panel } from "@/components/panel";
 import { QuickAdd } from "@/components/quick-add";
-import { SavedTopic } from "@/components/saved-topic";
 import { TechnologiesPanel } from "@/components/technologies-panel";
+import { TopicGrid } from "@/components/topic-grid";
 import { longDate, today } from "@/lib/dates";
 import { useNotebook } from "@/lib/notebook";
 
@@ -38,11 +38,7 @@ export default function TodayPage() {
           {planned.length === 0 && (
             <p className="px-6 py-10 text-center text-soft">Nothing here yet. Write what you want to learn above.</p>
           )}
-          {left.length > 0 && (
-            <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,180px),1fr))] items-start gap-3 p-4">
-              {left.map((topic) => <SavedTopic key={topic.id} topic={topic} />)}
-            </ul>
-          )}
+          {left.length > 0 && <TopicGrid topics={left} />}
           {allLearned && (
             <p role="status" className="flex items-center gap-3 px-5 py-[18px] font-medium text-accent">
               <DoneIcon className="size-[22px]" />

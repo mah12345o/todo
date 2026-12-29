@@ -3,6 +3,8 @@ export type Status = "to-learn" | "learning" | "learned";
 export type Topic = {
   id: string;
   text: string;
+  /** Whose notes these are, or any other tag. Shown on the card */
+  label?: string;
   /** Set only when the topic was added from a technology's page */
   technologyId?: string;
   /** The day it is planned for, as YYYY-MM-DD */
@@ -12,6 +14,8 @@ export type Topic = {
   learnedOn?: string;
   link?: string;
   note?: string;
+  /** Set once its card on the Today page is resized: how many columns wide (1 if not set) and how many pixels high */
+  size?: { columns?: number; height: number };
 };
 
 export const LEVELS = ["Beginner", "Know a little", "Comfortable"] as const;

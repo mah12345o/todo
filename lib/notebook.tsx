@@ -9,7 +9,7 @@ const COLORS = ["#F0A868", "#5CCFDB", "#FF94B8", "#7DB4FF", "#6FD49B", "#C79BFF"
 
 export const SAVE_ERROR = "Could not save to MongoDB. Check the connection and try again.";
 
-type NewTopic = Pick<Topic, "text" | "technologyId" | "day"> & Partial<Pick<Topic, "link" | "note">>;
+type NewTopic = Pick<Topic, "text" | "technologyId" | "day"> & Partial<Pick<Topic, "label" | "link" | "note">>;
 type NewTechnology = { name: string; goal: string; level: Level };
 /** `before` is the topic as it was, so Undo restores only that one. Without it there is no Undo. */
 type Toast = { message: string; before?: Topic };
@@ -21,6 +21,7 @@ type Notebook = NotebookData & {
   /** Rejects if it could not be saved */
   editTopic: (topic: Topic) => Promise<void>;
   setStatus: (id: string, status: Status) => void;
+  resizeTopic: (id: string, size: Topic["size"]) => void;
   deleteTopic: (id: string) => void;
   /** Returns the id of the new technology. Rejects if it could not be saved */
   addTechnology: (technology: NewTechnology) => Promise<string>;
@@ -87,6 +88,10 @@ export function NotebookProvider({ children }: { children: React.ReactNode }) {
       setStatus: (id, status) => {
         const topic = find(id);
         if (topic) change(id, { ...topic, status, learnedOn: status === "learned" ? today() : undefined });
+      },
+      resizeTopic: (id, size) => {
+        const topic = find(id);
+        if (topic) change(id, { ...topic, size });
       },
       deleteTopic: (id) => {
         setToast({ message: "Topic deleted", before: find(id) });
