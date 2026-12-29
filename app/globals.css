@@ -4,17 +4,18 @@
 @theme {
   --font-sans: "Space Grotesk Variable", system-ui, sans-serif;
 
-  --color-page: #000000;
-  --color-bar: #0a0a0a;
-  --color-panel: #0e0e0e;
-  --color-strip: #161616;
-  --color-card: #171b27;
-  --color-card-line: #2d3448;
-  --color-field: #222222;
-  --color-line: #2a2a2a;
-  --color-ink: #f5f5f5;
-  --color-soft: #a6a6a6;
-  --color-accent: #9db4ff;
+  --color-page: #03040a;
+  --color-bar: #060812;
+  --color-panel: #080b16;
+  --color-strip: #0d1120;
+  --color-card: #10152a;
+  --color-card-line: #28325a;
+  --color-edge: #5a689c;
+  --color-field: #161c34;
+  --color-line: #1c2340;
+  --color-ink: #eef1fb;
+  --color-soft: #94a0c0;
+  --color-accent: #8fa8ff;
   --color-danger: #ff8e97;
   --color-label: #ffe14d;
 

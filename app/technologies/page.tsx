@@ -21,7 +21,7 @@ export default function TechnologiesPage() {
           const progress = progressOf(topics, technology.id);
           return (
             <li key={technology.id}>
-              <Link href={`/technologies/${technology.id}`} className="flex h-full flex-col border border-line bg-panel hover:border-[#6e6e6e]">
+              <Link href={`/technologies/${technology.id}`} className="flex h-full flex-col border border-line bg-panel hover:border-edge">
                 <span className="flex h-[52px] items-center gap-3 border-b border-line bg-strip px-[22px] text-[19px] font-bold" style={{ color: technology.color }}>
                   <span className="size-3 shrink-0" style={{ backgroundColor: technology.color }} />
                   <span className="truncate">{technology.name}</span>

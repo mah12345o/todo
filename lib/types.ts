@@ -3,7 +3,7 @@ export type Status = "to-learn" | "learning" | "learned";
 export type Topic = {
   id: string;
   text: string;
-  /** Whose notes these are, or any other tag. Shown on the card */
+  /** Whose notes these are, or any other tags, with commas between them. Shown on the card */
   label?: string;
   /** Set only when the topic was added from a technology's page */
   technologyId?: string;

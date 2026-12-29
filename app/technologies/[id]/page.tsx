@@ -17,7 +17,7 @@ const COLUMNS: { status: Status; title: string }[] = [
   { status: "learned", title: "Learned" },
 ];
 
-const dashed = "border-2 border-dashed border-[#6e6e6e]";
+const dashed = "border-2 border-dashed border-edge";
 
 export default function TechnologyPage() {
   const { id } = useParams<{ id: string }>();

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { splitLabels } from "@/lib/labels";
 import { useNotebook } from "@/lib/notebook";
 import { GAP, type Place } from "@/lib/pack";
 import type { Topic } from "@/lib/types";
@@ -74,7 +75,13 @@ export function SavedTopic({
         </div>
         {(topic.label || technology || topic.note || topic.link) && (
           <div className="flex flex-col gap-1.5 px-2.5 pb-2.5 group-data-sized:min-h-0 group-data-sized:grow group-data-sized:overflow-y-auto">
-            {topic.label && <p className="max-w-full self-start bg-label px-2 py-0.5 text-xs font-bold break-words text-black">{topic.label}</p>}
+            {topic.label && (
+              <ul className="flex flex-wrap gap-1.5">
+                {splitLabels(topic.label).map((label) => (
+                  <li key={label} className="max-w-full bg-label px-2 py-0.5 text-xs font-bold break-words text-black">{label}</li>
+                ))}
+              </ul>
+            )}
             {technology && (
               <p className="flex items-center gap-2 text-sm text-soft">
                 <span className="size-2 rounded-full" style={{ backgroundColor: technology.color }} />

@@ -50,7 +50,7 @@ export function Window({
         onClose();
       }}
       style={{ transform: `translate(${offset.x}px, ${offset.y}px)` }}
-      className="mx-auto mt-14 max-h-[calc(100dvh-7rem)] w-[calc(100%-2rem)] max-w-[600px] animate-open overflow-y-auto border border-[#333] bg-[#111] text-ink shadow-2xl"
+      className="mx-auto mt-14 max-h-[calc(100dvh-7rem)] w-[calc(100%-2rem)] max-w-[600px] animate-open overflow-y-auto border border-card-line bg-panel text-ink shadow-2xl"
     >
       <form
         noValidate

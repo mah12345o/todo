@@ -26,7 +26,7 @@ export function LinkPreview({ link }: { link: string }) {
   }
 
   return (
-    <a href={link} target="_blank" rel="noopener noreferrer" className="block border border-card-line bg-black/30 group-data-sized:flex group-data-sized:grow group-data-sized:flex-col hover:border-[#6e6e6e]">
+    <a href={link} target="_blank" rel="noopener noreferrer" className="block border border-card-line bg-black/30 group-data-sized:flex group-data-sized:grow group-data-sized:flex-col hover:border-edge">
       {preview.image && !imageFailed ? (
         <img src={preview.image} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setImageFailed(true)} className={`object-cover ${picture}`} />
       ) : (

@@ -42,7 +42,7 @@ export function TechnologiesPanel() {
               );
             })}
           </ul>
-          <button type="button" onClick={openTechnology} className="mt-4 min-h-12 w-full border-2 border-dashed border-[#6e6e6e] font-bold hover:border-accent">
+          <button type="button" onClick={openTechnology} className="mt-4 min-h-12 w-full border-2 border-dashed border-edge font-bold hover:border-accent">
             Add a technology
           </button>
         </div>
