@@ -33,3 +33,33 @@ export type Technology = {
 export type Preview = { title: string; image?: string };
 
 export type NotebookData = { technologies: Technology[]; topics: Topic[] };
+
+export type FlowShape = "box" | "round" | "diamond" | "database" | "text";
+export type FlowColor = "gray" | "brown" | "blue" | "green" | "red" | "purple" | "teal";
+export type FlowSide = "top" | "right" | "bottom" | "left";
+
+/** One shape in a flow. x and y are its top left corner */
+export type FlowStep = {
+  id: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  text: string;
+  shape: FlowShape;
+  color: FlowColor;
+  /** A name in STEP_ICONS */
+  icon?: string;
+};
+
+/** An arrow from one step to another */
+export type FlowLine = { id: string; from: string; fromSide: FlowSide; to: string; toSide: FlowSide; text?: string; dashed?: boolean };
+
+export type FlowDrawing = { steps: FlowStep[]; lines: FlowLine[] };
+
+export type Flow = FlowDrawing & {
+  id: string;
+  name: string;
+  /** When it was last saved, in milliseconds */
+  changedAt: number;
+};

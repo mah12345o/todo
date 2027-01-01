@@ -9,6 +9,7 @@ const PAGES = [
   { href: "/", label: "Today" },
   { href: "/what-i-did", label: "What I did" },
   { href: "/technologies", label: "Technologies" },
+  { href: "/flows", label: "Flows" },
 ];
 
 export function Header() {
@@ -25,7 +26,7 @@ export function Header() {
           <NotebookIcon className="size-[22px] text-[#FFE14D]" />
           Daily Notebook
         </Link>
-        <nav aria-label="Main" className="flex grow gap-1">
+        <nav aria-label="Main" className="flex grow flex-wrap gap-1">
           {PAGES.map(({ href, label }) => {
             const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
             return (

@@ -25,6 +25,9 @@ export const longDate = (key: string) =>
 /** "Sat" */
 export const shortDay = (key: string) => toDate(key).toLocaleDateString("en-IN", { weekday: "short" });
 
+/** "December 2026" */
+export const monthYear = (key: string) => toDate(key).toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+
 /** "Today", "Yesterday", "Tomorrow" or "24 December" */
 export function nearDate(key: string) {
   const now = today();

@@ -1,4 +1,7 @@
+/* React Flow (the flow editor) comes after the base styles, so that Tailwind classes still win over it */
+@layer theme, base, xyflow, components, utilities;
 @import "tailwindcss";
+@import "@xyflow/react/dist/base.css";
 
 /* Every colour in the app lives here. Change one and it changes everywhere. */
 @theme {
@@ -18,6 +21,14 @@
   --color-accent: #8fa8ff;
   --color-danger: #ff8e97;
   --color-label: #ffe14d;
+
+  --color-flow-gray: #4a5168;
+  --color-flow-brown: #63412a;
+  --color-flow-blue: #213c6e;
+  --color-flow-green: #28633a;
+  --color-flow-red: #6e2a2a;
+  --color-flow-purple: #5b2a6b;
+  --color-flow-teal: #1d5d63;
 
   --animate-open: open 0.18s ease-out;
   --animate-tick: tick 0.22s ease-out;
@@ -42,4 +53,14 @@
   @media (prefers-reduced-motion: reduce) {
     *, ::before, ::after { animation: none !important; transition: none !important; }
   }
+}
+
+.react-flow {
+  --xy-background-color: var(--color-bar);
+  --xy-edge-stroke: var(--color-ink);
+  --xy-edge-stroke-width: 1.5;
+  --xy-edge-stroke-selected: var(--color-accent);
+  --xy-connectionline-stroke: var(--color-accent);
+  --xy-connectionline-stroke-width: 2;
+  --xy-handle-background-color: var(--color-accent);
 }

@@ -36,9 +36,12 @@ Then open http://localhost:3000.
 | `lib/actions.ts` | Reads and saves the data in MongoDB |
 | `lib/mongodb.ts` | The MongoDB connection |
 | `app/api/preview/route.ts` | Gets the title and picture of a saved link |
+| `app/api/phone/` | What the phone app (`daily-notebook-mobile`) reads and saves through |
+| `lib/phone.ts` | Checks the phone app's code and data |
 | `app/globals.css` | Colours and font |
 
 ## Good to know
 
 - **Saving:** everything is saved in MongoDB, in the `daily-notebook` database, in the `topics` and `technologies` collections.
+- **Phone app:** it works only with the code in `PHONE_CODE` in `.env.local`. Without a `PHONE_CODE`, no phone can connect.
 - **No login:** anyone who can open the app can read and change the data. Add a login before you put it online.
